@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Mitr:wght@200;300;400;500;600;700&family=Pridi:wght@200;300;400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <title>SE-Store System</title>
+</head>
+
+<body>
+  <header>
+    <!-- #1 -->
+    <div class="nameSE">
+      <div class="logo"><img src="img/logo.png" alt="" /></div>
+      <label>SE-Store System</label>
+    </div>
+    <!-- #2 -->
+    <button class="menu" onclick="menuClick();"><img src="img/hamburger.png" alt=""></button>
+    <!-- #3 -->
+    <nav>
+      <ul>
+        <li><a href="#">หน้าหลัก</a></li>
+        <li><a href="#">ติดต่อ</a></li>
+        <li><a href="#">แจ้งปัญหา</a></li>
+        <li><a href="login.html">เข้าระบบ</a></li>
+      </ul>
+    </nav>
+  </header>
+  <ul id="mobileList" class="mobileList">
+    <li><a href="#">หน้าหลัก</a></li>
+    <li><a href="#">ติดต่อ</a></li>
+    <li><a href="#">แจ้งปัญหา</a></li>
+    <li><a href="login.html" class="log">เข้าระบบ</a></li>
+  </ul>
+
+  <main>
+    <!-- #2 -->
+    <div class="banner">
+      <div id="bg-back" class="bg-layer"></div>
+      <div id="bg-front" class="bg-layer"></div>
+    </div>
+    <div class="goods">
+      <p>สินค้าขายดี/สินค้าแนะนำ</p>
+      <div class="best-selling">
+        <div class="card">
+          <img src="img/Product/S01.jpg" />
+          <p>799 บาท</p>
+        </div>
+        <div class="card">
+          <img src="img/Product/S02.jpg" />
+          <p>359 บาท</p>
+        </div>
+        <div class="card">
+          <img src="img/Product/S03.jpg" />
+          <p>209 บาท</p>
+        </div>
+        <div class="card">
+          <img src="img/Product/S04.jpg" />
+          <p>1,300 บาท</p>
+        </div>
+        <div class="card">
+          <img src="img/Product/S05.jpg" />
+          <p>180 บาท</p>
+        </div>
+      </div>
+    </div>
+    <div class="product">
+      <div class="product-search">
+        <div class="filter">
+          <input type="search" placeholder="ค้นหาสินค้า" id="keyword" />
+          <button id="searchBtn">Search</button>
+        </div>
+        <select id="productTypes"></select>
+      </div>
+      <div class="product-info" id="productGrid">
+        <!-- <div class="product-card">
+          <img src="img/Product/S01.jpg" />
+          <div class="info">
+            <h4>รหัสสินค้า : S01</h4>
+            <p><label>Type : </label>บริโภค-สำเร็จรูป</p>
+            <p><label>Name : </label>มาม่าบะหมี่</p>
+            <p><label>Price : </label>72 บาท</p>
+            <p><label>Stock-in : </label>100 items</p>
+          </div>
+        </div>
+        <div class="product-card">
+          <img src="img/Product/S02.jpg" />
+          <div class="info">
+            <h4>รหัสสินค้า : S02</h4>
+            <p><label>Type : </label>บริโภค-สำเร็จรูป</p>
+            <p><label>Name : </label>มาม่าบะหมื่</p>
+            <p><label>Price : </label>72 บาท</p>
+            <p><label>Stock-in : </label>100 items</p>
+          </div>
+        </div>
+        <div class="product-card">
+          <img src="img/Product/S03.jpg" />
+          <div class="info">
+            <h4>รหัสสินค้า : S03</h4>
+            <p><label>Type : </label>บริโภค-สำเร็จรูป</p>
+            <p><label>Name : </label>มาม่าบะหมื่</p>
+            <p><label>Price : </label>72 บาท</p>
+            <p><label>Stock-in : </label>100 items</p>
+          </div>
+        </div>
+        <div class="product-card">
+          <img src="img/Product/S04.jpg" />
+          <div class="info">
+            <h4>รหัสสินค้า : S04</h4>
+            <p><label>Type : </label>บริโภค-สำเร็จรูป</p>
+            <p><label>Name : </label>มาม่าบะหมื่</p>
+            <p><label>Price : </label>72 บาท</p>
+            <p><label>Stock-in : </label>100 items</p>
+          </div>
+        </div>
+        <div class="product-card">
+          <img src="img/Product/S05.jpg" />
+          <div class="info">
+            <h4>รหัสสินค้า : S05</h4>
+            <p><label>Type : </label>บริโภค-สำเร็จรูป</p>
+            <p><label>Name : </label>มาม่าบะหมื่</p>
+            <p><label>Price : </label>72 บาท</p>
+            <p><label>Stock-in : </label>100 items</p>
+          </div>
+        </div>
+        <div class="product-card">
+          <img src="img/Product/S06.jpg" />
+          <div class="info">
+            <h4>รหัสสินค้า : S06</h4>
+            <p><label>Type : </label>บริโภค-สำเร็จรูป</p>
+            <p><label>Name : </label>มาม่าบะหมื่</p>
+            <p><label>Price : </label>72 บาท</p>
+            <p><label>Stock-in : </label>100 items</p>
+          </div>
+        </div>
+        <div class="product-card">
+          <img src="img/Product/S07.jpg" />
+          <div class="info">
+            <h4>รหัสสินค้า : S01</h4>
+            <p><label>Type : </label>บริโภค-สำเร็จรูป</p>
+            <p><label>Name : </label>มาม่าบะหมื่</p>
+            <p><label>Price : </label>72 บาท</p>
+            <p><label>Stock-in : </label>100 items</p>
+          </div>
+        </div>
+        <div class="product-card">
+          <img src="img/Product/S08.jpg" />
+          <div class="info">
+            <h4>รหัสสินค้า : S02</h4>
+            <p><label>Type : </label>บริโภค-สำเร็จรูป</p>
+            <p><label>Name : </label>มาม่าบะหมื่</p>
+            <p><label>Price : </label>72 บาท</p>
+            <p><label>Stock-in : </label>100 items</p>
+          </div>
+        </div>
+        <div class="product-card">
+          <img src="img/Product/S09.jpg" />
+          <div class="info">
+            <h4>รหัสสินค้า : S03</h4>
+            <p><label>Type : </label>บริโภค-สำเร็จรูป</p>
+            <p><label>Name : </label>มาม่าบะหมื่</p>
+            <p><label>Price : </label>72 บาท</p>
+            <p><label>Stock-in : </label>100 items</p>
+          </div>
+        </div>
+        <div class="product-card">
+          <img src="img/Product/S10.jpg" />
+          <div class="info">
+            <h4>รหัสสินค้า : S04</h4>
+            <p><label>Type : </label>บริโภค-สำเร็จรูป</p>
+            <p><label>Name : </label>มาม่าบะหมื่</p>
+            <p><label>Price : </label>72 บาท</p>
+            <p><label>Stock-in : </label>100 items</p>
+          </div>
+        </div>
+        <div class="product-card">
+          <img src="img/Product/S11.jpg" />
+          <div class="info">
+            <h4>รหัสสินค้า : S05</h4>
+            <p><label>Type : </label>บริโภค-สำเร็จรูป</p>
+            <p><label>Name : </label>มาม่าบะหมื่</p>
+            <p><label>Price : </label>72 บาท</p>
+            <p><label>Stock-in : </label>100 items</p>
+          </div>
+        </div>
+        <div class="product-card">
+          <img src="img/Product/S12.jpg" />
+          <div class="info">
+            <h4>รหัสสินค้า : S06</h4>
+            <p><label>Type : </label>บริโภค-สำเร็จรูป</p>
+            <p><label>Name : </label>มาม่าบะหมื่</p>
+            <p><label>Price : </label>72 บาท</p>
+            <p><label>Stock-in : </label>100 items</p>
+          </div>
+        </div> -->
+      </div>
+    </div>
+  </main>
+
+  <script src="js/index.js"></script>
+</body>
+
+</html>
