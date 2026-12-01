@@ -1,0 +1,204 @@
+* {
+  font-family: "Mitr", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  margin: 0;
+  padding: 0;
+  font-size: 11pt;
+}
+
+body {
+  background: linear-gradient(125deg, #060156 20%, #a2e3f6 50%, #f0f0ed63 100%);
+  width: 100vw;
+  height: 100vh;
+  align-content: center;
+}
+
+.login-card {
+  width: 50vw;
+  height: 50vh;
+  margin: auto;
+  background-image: url("../img/imgLogin.jpg");
+  background-size: cover;
+  border-radius: 24px;
+  box-shadow: 0 10px 25px #00000026;
+  padding: 30px;
+  position: relative;
+}
+
+.box-login {
+  position: relative;
+  height: -webkit-fill-available;
+  background-color: white;
+  border-radius: 20px;
+  opacity: 0.2;
+  z-index: 1;
+  top: 0;
+  left: 0;
+}
+
+.bg-login {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  padding: 10px 20px;
+  width: 90%;
+  height: -webkit-fill-available;
+  border-radius: 10px;
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: 0;
+}
+
+.bg-login .login-form {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  /* padding: 10px 20px; */
+  position: relative;
+  z-index: 3;
+  top: 0px;
+  left: 0px;
+  text-align: center;
+}
+
+.login-form .welcome {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: yellow;
+  margin-bottom: 25px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.login-form .welcome img {
+  width: 40px;
+  height: 40px;
+  margin-right: 20px;
+  cursor: auto;
+}
+
+.login-form .welcome img:hover {
+  transform: scale(1.2);
+  transition: 0.5s linear 0.3s;
+  border: 1px solid white;
+  border-radius: 50%;
+}
+
+.login-form .input-group {
+  margin-bottom: 15px;
+}
+
+.login-form .input-group label {
+  display: block;
+  font-size: 1rem;
+  color: yellow;
+  margin-bottom: 6px;
+}
+
+.login-form .input-group input {
+  width: 73%;
+  height: 38px;
+  background-color: #fcebeb;
+  border: none;
+  border-radius: 6px;
+  padding: 0 12px;
+  font-size: 1rem;
+  outline: none;
+}
+
+.bg-login .input-group input:focus {
+  border-color: #0a8648;
+  box-shadow: 0 0 0 3px #03b98b7b;
+  opacity: 1;
+}
+
+.bg-login .btn-login {
+  width: 80%;
+  height: 40px;
+  background-color: #ad1111;
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 600;
+  opacity: 0.5;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: background-color 0.2s ease-in-out;
+}
+
+.btn-login:hover {
+  background-color: #0602de;
+  color: greenyellow;
+  font-size: 1.2rem;
+  opacity: 1;
+}
+
+/* ลิงก์สมัครสมาชิก */
+.register-link {
+  margin-top: 30px;
+}
+
+.register-link a {
+  padding: 10px 10px;
+  font-size: 0.9rem;
+  color: white;
+  text-decoration: none;
+  border: 1px solid white;
+  background-color: #605f62;
+  border-radius: 10px;
+}
+
+.register-link a:hover {
+  background-color: yellow;
+  border: 2px solid black;
+  width: 50%;
+  color: red;
+  font-size: 1.1rem;
+}
+
+/* ฝั่งขวา: ภาพประกอบ */
+.login-banner {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.login-banner img {
+  width: 85%;
+  height: auto;
+  border-radius: 16px;
+  object-fit: cover;
+}
+
+@media (max-width: 576px) {
+  .login-card {
+    width: 80vw;
+    height: 65vh;
+  }
+
+  .box-login {
+    background-color: #100500;
+    opacity: 0.5;
+  }
+
+  .login-form .welcome {
+    display: flex;
+    flex-direction: column;
+    margin-left: 0;
+  }
+
+  .login-form .welcome img {
+    width: 55px;
+    height: 55px;
+  }
+  .login-banner {
+    display: none;
+  }
+}

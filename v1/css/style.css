@@ -1,0 +1,181 @@
+* {
+  font-family: "Mitr", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: linear-gradient(to right, #e8dfdf, #bdf1ef);
+}
+
+header {
+  width: 100vw;
+  height: 8vh;
+  background-color: #194969;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+header img {
+  width: 30px;
+  height: 30px;
+  margin-left: 2vw;
+  border: 1px solid white;
+  border-radius: 50%;
+  background: white;
+}
+
+header label {
+  font-weight: 500;
+  font-size: 1.8rem;
+  color: transparent;
+  -webkit-text-stroke: 2px #e6da55;
+}
+
+header nav {
+  width: 30%;
+  color: white;
+}
+
+header nav ul {
+  display: flex;
+  list-style: none;
+  justify-content: space-around;
+}
+
+main {
+  width: 80%;
+  margin: 5px auto;
+}
+
+.banner {
+  width: 100%;
+  height: 45vh;
+  background: url("../img/banner1.png") no-repeat;
+  background-size: cover;
+  border: 2px solid gainsboro;
+  border-radius: 10px;
+}
+
+.goods {
+  width: 100%;
+  height: 40vh;
+  background-color: #94d2e2;
+  border: 2px solid #838fb5;
+  border-radius: 10px;
+  margin-top: 5px;
+  padding: 10px;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.goods .best-selling {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+}
+
+.goods p {
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+
+.best-selling .card {
+  background-color: #94d2e2;
+  border-radius: 8px;
+  width: 90%;
+  padding: 10px;
+}
+
+.best-selling .card img {
+  width: 90%;
+  border-radius: 20px;
+}
+
+.best-selling .card p {
+  width: 50%;
+  margin: 5px auto;
+  background: red;
+  color: white;
+  border: 1px solid white;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.product {
+  width: 100%;
+  background: #194969;
+  border-radius: 10px;
+  padding: 10px;
+  margin-top: 8px;
+  box-sizing: border-box;
+}
+
+.product-search {
+  display: flex;
+  justify-content: space-between;
+}
+
+.product-search .filter input {
+  width: 30vw;
+  background: #eae5b4;
+  border-radius: 5px;
+  padding: 5px;
+}
+
+.product-search .filter button {
+  background: blue;
+  color: yellow;
+  padding: 5px 10px;
+  border-radius: 5px;
+}
+
+.product-search select {
+  width: 30vw;
+  background: #eae5b4;
+  border-radius: 5px;
+  color: black;
+}
+
+.product-info {
+  width: 100%;
+  display: grid;
+  margin-top: 10px;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 10px;
+}
+
+.product-info .product-card {
+  background-color: white;
+  border-radius: 8px;
+  padding: 10px;
+  color: black;
+  text-align: center;
+}
+
+.product-info .product-card img {
+  width: 80%;
+  height: 16vh;
+}
+
+.product-info .product-card .info {
+  text-align: left;
+}
+
+.product-info .product-card .info h4 {
+  color: red;
+  font-weight: bolder;
+}
+
+.product-info .product-card .info label {
+  font-weight: bolder;
+  font-size: 0.9rem;
+}
+
+.product-info .product-card .info p {
+  font-size: 0.9rem;
+}

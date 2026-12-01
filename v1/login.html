@@ -1,0 +1,52 @@
+<!-- login.php - โครงสร้างหน้าเข้าสู่ระบบและส่วนติดต่อ PHP Session -->
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Mitr:wght@200;300;400;500;600;700&family=Pridi:wght@200;300;400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <title>เข้าสู่ระบบ - SE-Store System</title>
+  <link rel="stylesheet" href="css/login.css">
+</head>
+
+<body>
+  <div class="login-card">
+    <div class="box-login">
+    </div>
+    <div class="bg-login">
+      <div class="login-form">
+        <h4 class="welcome">
+          <img src="img/home.png" id=home alt="">ยินดีต้อนรับ
+        </h4>
+        <form id="loginForm" class="form" action="" method="POST">
+          <div class="input-group">
+            <!-- <label for="username">ชื่อเข้าใช้ระบบ</label> -->
+            <input type="text" id="username" name="username" required placeholder="Username">
+          </div>
+
+          <div class="input-group">
+            <!-- <label for="password">รหัสผ่าน</label> -->
+            <input type="password" name="password" required placeholder="Password 4-10 digits">
+          </div>
+
+          <button type="submit" class="btn-login">Login</button>
+        </form>
+
+        <div class="register-link">
+          <a href="#" type="botton">สมัครสมาชิกใหม่..คลิก!!</a>
+        </div>
+      </div>
+      <div class="login-banner">
+        <img src="img/login.jpg" alt="World Consumer Rights Day Illustration">
+      </div>
+
+    </div>
+  </div>
+</body>
+
+</html>

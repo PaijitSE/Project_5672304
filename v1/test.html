@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>ตัวอย่าง z-index</title>
+    <style>
+        .container {
+            position: relative;
+            width: 300px;
+            height: 200px;
+            margin: 40px auto;
+        }
+
+        .box {
+            position: absolute;
+            width: 140px;
+            height: 140px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-weight: bold;
+            border-radius: 8px;
+        }
+
+        .box-back {
+            top: 0;
+            left: 0;
+            background: #2563eb;
+            z-index: 1;
+            /* อยู่ด้านหลัง */
+        }
+
+        .box-middle {
+            top: 30px;
+            left: 50px;
+            background: #16a34a;
+            z-index: 2;
+            /* อยู่ทับ box-back */
+        }
+
+        .box-front {
+            top: 60px;
+            left: 100px;
+            background: #dc2626;
+            z-index: 3;
+            /* อยู่ด้านหน้าสุด */
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="box box-back">z-index: 1</div>
+        <div class="box box-middle">z-index: 2</div>
+        <div class="box box-front">z-index: 3</div>
+    </div>
+</body>
+
+</html>
