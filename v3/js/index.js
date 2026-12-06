@@ -1,3 +1,5 @@
+//กำหนดการทำงานเมื่อเว็บโหลดและถูกสร้าง DOM เสร็จสมบูรณ์
+
 document.addEventListener("DOMContentLoaded", () => {
   //1. banner sliding-----------------------------------
   const imageList = [
@@ -25,12 +27,19 @@ document.addEventListener("DOMContentLoaded", () => {
   }
   setInterval(changeImage, 5000);
 
-  let productsArray = [];
+  //2. ส่วนงานเรียกใช้ข้อมูล และแสดงข้อมูลสินค้าขายดี
+
+  //3. ส่วนงานเรียกใช้ข้อมูล และแสดงตัวเลือกประเภทสินค้า
   let productTypesArray = [];
   //เรียกใช้ฟังก์ชันดึงข้อมูล
-  loadProductsFromDB();
   loadProductTypesFromDB();
 
+  //4. ส่วนงานเรียกใช้ข้อมูล และแสดงข้อมูลสินค้าทั้งหมด
+  let productsArray = [];
+  //เรียกใช้ฟังก์ชันดึงข้อมูล
+  loadProductsFromDB();
+
+  //5. ส่วนค้นหาสินค้าตาม คำค้น และ เลือกประเภทสินค้า
   const searchBtn = document.getElementById("searchBtn");
   const productTypes = document.getElementById("productTypes");
 
@@ -45,40 +54,81 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 });
 
-//2.ฟังก์ชันดึงข้อมูลสินค้าจาก PHP มาเก็บลงใน productsArray
-async function loadProductsFromDB() {
-  try {
-    // เรียกไปยังไฟล์ API PHP
-    const response = await fetch("php/get_product.php");
+// ฟังก์ชันทำงาน
+// 2.1 โหลดข้อมูลสินค้าขายดีจากฐานข้อมูล -> Array
+// 2.2 แสดงสินค้าขายดีจาก Array -> Select Tag
 
-    if (!response.ok) {
-      throw new Error(`HTTP error! status: ${response.status}`);
-    }
+// 3.1 โหลดข้อมูลประเภทสินค้าจากฐานข้อมูล
+function loadProductTypesFromDB() {
+  fetch("php/get_productType.php")
+    .then((response) => {
+      if (response.status !== 200) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+      return response.json();
+    })
+    .then((data) => {
+      if (data.error) {
+        console.error("Database Error:", data.error);
+        return;
+      }
+      productTypesArray = data;
 
-    // แปลงข้อมูล JSON ที่ได้ให้กลายเป็น JavaScript Array
-    const data = await response.json();
+      console.log(
+        "โหลดประเภทสินค้าสำเร็จ! จำนวนประเภท:",
+        productTypesArray.length,
+      );
+      console.log("ข้อมูลประเภทใน Array:", productTypesArray);
 
-    // ตรวจสอบว่ามี Error ส่งมาจาก PHP หรือไม่
-    if (data.error) {
-      console.error("Database Error:", data.error);
-      return;
-    }
-
-    // นำข้อมูลเก็บเข้าตัวแปร Array หลัก
-    productsArray = data;
-
-    // ทดสอบแสดงผลใน Console
-    console.log("ดึงข้อมูลสำเร็จ! จำนวนสินค้า:", productsArray.length);
-    console.log("ข้อมูลใน Array:", productsArray);
-
-    // เรียกฟังก์ชันแสดงผลบนหน้าเว็บ (Render)
-    renderProducts(productsArray);
-  } catch (error) {
-    console.error("เกิดข้อผิดพลาดในการดึงข้อมูล:", error);
-  }
+      renderProductTypes(productTypesArray);
+    })
+    .catch((error) => {
+      // ดักจับ Error ทั้งหมดที่เกิดขึ้นในกระบวนการ fetch และ then
+      console.error("เกิดข้อผิดพลาดในการดึงข้อมูล:", error);
+    });
 }
 
-// 3. ฟังก์ชันนำข้อมูลจาก productsArray ไปแสดงผลบนหน้า HTML
+// 3.2 ฟังก์ชันนำข้อมูลจาก productTypesArray ไปแสดงผลบนประเภทสินค้าใน Select Tag
+function renderProductTypes(items) {
+  const productTypes = document.getElementById("productTypes");
+  if (!productTypes) return;
+
+  // วนลูปข้อมูลจาก Array มาสร้างรายการประเภทสินค้า
+
+  productTypes.innerHTML =
+    items
+      .map((p) => `<option value="${p.Type_id}">${p.Type_name}</option>`)
+      .join("") + `<option value="" selected>ทุกประเภทสินค้า</option>`;
+}
+
+// 4.1 โหลดข้อมูลสินค้าทั้งหมดจากฐานข้อมูล
+function loadProductsFromDB() {
+  fetch("php/get_product.php")
+    .then((response) => {
+      if (response.status !== 200) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+      return response.json();
+    })
+    .then((data) => {
+      if (data.error) {
+        console.error("Database Error:", data.error);
+        return;
+      }
+      productsArray = data;
+
+      console.log("โหลดข้อมูลสินค้าสำเร็จ! จำนวนสินค้า:", productsArray.length);
+      console.log("ข้อมูลสินค้าใน Array:", productsArray);
+
+      renderProducts(productsArray);
+    })
+    .catch((error) => {
+      // ดักจับ Error ทั้งหมดที่เกิดขึ้นในกระบวนการ fetch และ then
+      console.error("เกิดข้อผิดพลาดในการดึงข้อมูล:", error);
+    });
+}
+
+// 4.2 ฟังก์ชันนำข้อมูลจาก productsArray ไปแสดงผลบนหน้า HTML
 function renderProducts(items) {
   const productGrid = document.getElementById("productGrid");
   if (!productGrid) return;
@@ -107,53 +157,7 @@ function renderProducts(items) {
     .join("");
 }
 
-//4.ฟังก์ชันดึงข้อมูลประเภทสินค้าจาก PHP มาเก็บลงใน productTypesArray
-async function loadProductTypesFromDB() {
-  try {
-    // เรียกไปยังไฟล์ API PHP
-    const response = await fetch("php/get_productType.php");
-
-    if (!response.ok) {
-      throw new Error(`HTTP error! status: ${response.status}`);
-    }
-
-    // แปลงข้อมูล JSON ที่ได้ให้กลายเป็น JavaScript Array
-    const data = await response.json();
-
-    // ตรวจสอบว่ามี Error ส่งมาจาก PHP หรือไม่
-    if (data.error) {
-      console.error("Database Error:", data.error);
-      return;
-    }
-
-    // นำข้อมูลเก็บเข้าตัวแปร Array หลัก
-    productTypesArray = data;
-
-    // ทดสอบแสดงผลใน Console
-    console.log("ดึงข้อมูลสำเร็จ! จำนวนสินค้า:", productTypesArray.length);
-    console.log("ข้อมูลใน Array:", productTypesArray);
-
-    // เรียกฟังก์ชันแสดงผลบนหน้าเว็บ (Render)
-    renderProductTypes(productTypesArray);
-  } catch (error) {
-    console.error("เกิดข้อผิดพลาดในการดึงข้อมูล:", error);
-  }
-}
-
-// 5. ฟังก์ชันนำข้อมูลจาก productTypesArray ไปแสดงผลบนประเภทสินค้าใน select tag
-function renderProductTypes(items) {
-  const productTypes = document.getElementById("productTypes");
-  if (!productTypes) return;
-
-  // วนลูปข้อมูลจาก Array มาสร้างรายการประเภทสินค้า
-
-  productTypes.innerHTML =
-    items
-      .map((p) => `<option value="${p.Type_id}">${p.Type_name}</option>`)
-      .join("") + `<option value="" selected>ทุกประเภทสินค้า</option>`;
-}
-
-//6. ตัวอย่างฟังก์ชันค้นหาจาก Array โดยตรง
+//5. ตัวอย่างฟังก์ชันค้นหาจาก Array โดยตรง
 function searchInArray(tsearch) {
   console.log(tsearch);
   const term = tsearch.toLowerCase().trim();
@@ -166,7 +170,7 @@ function searchInArray(tsearch) {
   renderProducts(filteredArray);
 }
 
-// menu of Mobile responsive
+// 6.menu of Mobile responsive
 function menuClick() {
   let mobileMenu = document.getElementById("mobileList");
   if (mobileMenu.style.display == "none") {
