@@ -21,9 +21,9 @@
     <div class="bg-login">
       <div class="login-form">
         <h4 class="welcome">
-          <img src="img/home.png" id=home alt="">ยินดีต้อนรับ
+          <img src="img/home.png" id=home alt="" onclick="window.location='index.html';">ยินดีต้อนรับ
         </h4>
-        <form id="loginForm" class="form" action="" method="POST">
+        <form id="loginForm" class="form" action="loginProcess.php" method="POST">
           <div class="input-group">
             <!-- <label for="username">ชื่อเข้าใช้ระบบ</label> -->
             <input type="text" id="username" name="username" required placeholder="Username">
@@ -38,7 +38,7 @@
         </form>
 
         <div class="register-link">
-          <a href="#" type="botton">สมัครสมาชิกใหม่..คลิก!!</a>
+          <a href="register.html" type="button">สมัครสมาชิกใหม่..คลิก!!</a>
         </div>
       </div>
       <div class="login-banner">

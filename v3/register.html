@@ -1,0 +1,76 @@
+<!-- login.php - โครงสร้างหน้าเข้าสู่ระบบและส่วนติดต่อ PHP Session -->
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Mitr:wght@200;300;400;500;600;700&family=Pridi:wght@200;300;400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <title>ลงทะเบียนสมาชิกใหม่ - SE-Store System</title>
+  <link rel="stylesheet" href="css/register.css">
+</head>
+
+<body>
+  <div class="register-card">
+    <div class="box-bg">
+    </div>
+    <div class="bg-register">
+      <div class="register-banner">
+        <img src="img/home.png" class="img-sl" id=home alt="" onclick="window.location='index.html';"><br>
+        <img src="img/login.jpg" alt="World Consumer Rights Day Illustration">
+      </div>
+      <div class="register-form">
+        <h4 class="welcome">ลงทะเบียนสมาชิกใหม่
+        </h4>
+        <form id="registerForm" class="input-form" action="" method="POST">
+          <div class="input-group">
+            <p>First name :</p>
+            <input type="text" id="fname" name="fname" required>
+          </div>
+          <div class="input-group">
+            <p>Last name :</p>
+            <input type="text" id="lname" name="lname" required>
+          </div>
+          <div class="input-group">
+            <p>Email :</p>
+            <input type="email" id="email" name="email" required>
+          </div>
+          <div class="input-group">
+            <p>Phone number :</p>
+            <input type="tel" id="tel" name="tel" required>
+          </div>
+          <div class="input-group">
+            <p>Country :</p>
+            <input type="text" id="country" name="country" required>
+          </div>
+          <div class="input-group">
+            <p>City :</p>
+            <input type="text" id="city" name="city" required>
+          </div>
+          <div class="input-group">
+            <p>Username :</p>
+            <input type="text" id="un" name="un" required>
+          </div>
+          <div class="input-group">
+            <p>Password :</p>
+            <input type="password" id="pw" name="pw" required>
+          </div>
+          <div class="choice-group">
+            <label>Gender :</label>
+            <input type="radio" name="gender" value="male" checked><label>ชาย</label>
+            <input type="radio" name="gender" value="female"><label>หญิง</label>
+            <input type="radio" name="gender" value="other"><label>อื่น ๆ</label>
+          </div>
+          <button type="submit" class="btn-register">ยืนยัน</button>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</body>
+
+</html>
