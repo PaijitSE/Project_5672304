@@ -1,0 +1,163 @@
+* {
+  font-family: "Mitr", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  margin: 0;
+  padding: 0;
+  font-size: 11pt;
+}
+
+body {
+  background: linear-gradient(180deg, #060156 20%, #a2e3f6 50%, #f0f0ed63 100%);
+  width: 100vw;
+  height: 100vh;
+  align-content: center;
+}
+
+.register-card {
+  width: 60vw;
+  height: 80vh;
+  margin: auto;
+  background-image: url("../img/imgLogin.jpg");
+  background-size: cover;
+  border-radius: 24px;
+  box-shadow: 0 10px 25px #00000026;
+  padding: 30px;
+  position: relative;
+}
+
+.box-bg {
+  position: relative;
+  height: -webkit-fill-available;
+  background-color: white;
+  border-radius: 20px;
+  opacity: 0.2;
+  z-index: 1;
+  top: 0;
+  left: 0;
+}
+
+.bg-register {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  padding: 10px 20px;
+  width: 90%;
+  height: -webkit-fill-available;
+  border-radius: 10px;
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: 0;
+}
+
+/* ฝั่งซ้าย: ภาพประกอบ */
+.register-banner {
+  flex: 1;
+  display: block;
+  text-align: center;
+  align-items: center;
+}
+
+.register-banner img {
+  width: 85%;
+  height: auto;
+  border-radius: 16px;
+  object-fit: cover;
+}
+
+.register-banner .img-sl {
+  width: 15%;
+  background-color: white;
+}
+
+/* ฝั่งขวา: ลงทะเบียนสมาชิก */
+.register-form {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 1vw 2vw;
+  background-color: #a2e3f6;
+  border-radius: 10px;
+}
+
+.register-form .welcome {
+  font-size: 2rem;
+  font-weight: 800;
+  color: red;
+  margin-bottom: 25px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.register-form .input-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.register-form .input-group {
+  margin-bottom: 15px;
+}
+
+.register-form .input-group p {
+  display: block;
+  font-size: 1rem;
+  /* color: white; */
+  margin-bottom: 6px;
+}
+
+.register-form .input-group input {
+  width: 80%;
+  height: 38px;
+  background-color: #fcebeb;
+  border: none;
+  border-radius: 6px;
+  padding: 0 12px;
+  font-size: 1rem;
+  outline: none;
+}
+
+.register-form .input-group input:focus {
+  box-shadow: 0 0 0 2px #f57119;
+  opacity: 1;
+}
+
+.register-form .choice-group {
+  display: flex;
+  grid-column: span 2;
+  margin: 10px 0;
+}
+
+.register-form .choice-group input {
+  font-size: 1rem;
+  margin-right: 10px;
+}
+
+.register-form .choice-group label {
+  margin-right: 10px;
+}
+
+.register-form .btn-register {
+  width: 40%;
+  height: 40px;
+  background-color: #565356;
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 600;
+  opacity: 0.6;
+  cursor: pointer;
+  transition: background-color 0.2s ease-in-out;
+  grid-column: span 2;
+  margin: 15px auto;
+}
+
+.btn-register:hover {
+  background-color: #0602de;
+  color: yellow;
+  font-size: 1.2rem;
+  opacity: 1;
+}

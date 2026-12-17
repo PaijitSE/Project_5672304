@@ -179,7 +179,8 @@ main {
 }
 
 .best-selling .card img {
-  width: 80%;
+  width: 90%;
+  height: 70%;
   border-radius: 20px;
 }
 
