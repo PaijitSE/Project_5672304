@@ -1,5 +1,4 @@
 //กำหนดการทำงานเมื่อเว็บโหลดและถูกสร้าง DOM เสร็จสมบูรณ์
-
 document.addEventListener("DOMContentLoaded", () => {
   //1. banner sliding-----------------------------------
   const imageList = [
@@ -28,6 +27,9 @@ document.addEventListener("DOMContentLoaded", () => {
   setInterval(changeImage, 5000);
 
   //2. ส่วนงานเรียกใช้ข้อมูล และแสดงข้อมูลสินค้าขายดี
+  let goodProductsArray = [];
+  //เรียกใช้ฟังก์ชันดึงข้อมูล
+  loadGoodProductsFromDB();
 
   //3. ส่วนงานเรียกใช้ข้อมูล และแสดงตัวเลือกประเภทสินค้า
   let productTypesArray = [];
@@ -56,7 +58,45 @@ document.addEventListener("DOMContentLoaded", () => {
 
 // ฟังก์ชันทำงาน
 // 2.1 โหลดข้อมูลสินค้าขายดีจากฐานข้อมูล -> Array
-// 2.2 แสดงสินค้าขายดีจาก Array -> Select Tag
+function loadGoodProductsFromDB() {
+  fetch("php/get_goodProducts.php")
+    .then((response) => response.json())
+    .then((data) => {
+      if (data.error) {
+        console.error("Database Error:", data.error);
+        return;
+      }
+      goodProductsArray = data;
+      renderGoodProducts(goodProductsArray);
+    })
+    .catch((error) => {
+      // ดักจับ Error ทั้งหมดที่เกิดขึ้นในกระบวนการ fetch และ then
+      console.error("เกิดข้อผิดพลาดในการดึงข้อมูล:", error);
+    });
+}
+
+// // 2.2 แสดงสินค้าขายดีจาก Array -> Select Tag
+function renderGoodProducts(items) {
+  const goodProducts = document.getElementById("best-selling");
+  if (!goodProducts) return;
+
+  // วนลูปข้อมูลจาก Array มาสร้างรายการสินค้าขายดี
+  if (items.length === 0) {
+    goodProducts.innerHTML = "<p>ไม่พบรายการสินค้าขายดี</p>";
+    return;
+  }
+
+  // วนลูปข้อมูลจาก Array มาสร้างการ์ดสินค้า
+  goodProducts.innerHTML = items
+    .map(
+      (p) => `<div class="card">
+    <img src="${p.Product_picture}" alt="${p.Product_id}">
+    <p>${p.Product_price} บาท</p>
+  </div>
+`,
+    )
+    .join("");
+}
 
 // 3.1 โหลดข้อมูลประเภทสินค้าจากฐานข้อมูล
 function loadProductTypesFromDB() {
@@ -111,15 +151,7 @@ function loadProductsFromDB() {
       return response.json();
     })
     .then((data) => {
-      if (data.error) {
-        console.error("Database Error:", data.error);
-        return;
-      }
       productsArray = data;
-
-      console.log("โหลดข้อมูลสินค้าสำเร็จ! จำนวนสินค้า:", productsArray.length);
-      console.log("ข้อมูลสินค้าใน Array:", productsArray);
-
       renderProducts(productsArray);
     })
     .catch((error) => {
